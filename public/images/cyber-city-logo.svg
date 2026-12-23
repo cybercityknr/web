@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 140" fill="none" role="img" aria-label="Cyber City Logo">
+  <defs>
+    <linearGradient id="ccBlue" x1="25" y1="120" x2="175" y2="10" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#02195e"/>
+      <stop offset="55%" stop-color="#062e91"/>
+      <stop offset="100%" stop-color="#0d4bc7"/>
+    </linearGradient>
+    <linearGradient id="ccRed" x1="115" y1="115" x2="215" y2="15" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#c40606"/>
+      <stop offset="60%" stop-color="#e30b0b"/>
+      <stop offset="100%" stop-color="#f21c1c"/>
+    </linearGradient>
+    <linearGradient id="ccRing" x1="20" y1="125" x2="245" y2="8" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#031e6e"/>
+      <stop offset="55%" stop-color="#0a39ad"/>
+      <stop offset="100%" stop-color="#1458d6"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Floating blue pixel squares (top-left) -->
+  <rect x="44" y="10" width="11" height="11" rx="1" fill="#1689e8"/>
+  <rect x="59" y="20" width="10" height="10" rx="1" fill="#0d6bd4"/>
+  <rect x="30" y="24" width="11" height="11" rx="1" fill="#0c4cb5"/>
+  <rect x="17" y="32" width="7" height="7" rx="0.8" fill="#07328f"/>
+  <rect x="44" y="35" width="12" height="12" rx="1" fill="#08389e"/>
+  <rect x="28" y="45" width="9" height="9" rx="0.8" fill="#1486e3"/>
+  <rect x="40" y="54" width="8" height="8" rx="0.8" fill="#158be8"/>
+
+  <!-- Left Blue Italic C -->
+  <path d="M142 36 C128 19 102 15 79 25 C53 36 40 65 46 92 C52 117 75 130 103 125 C115 123 126 118 134 111 L118 93 C112 99 104 102 95 102 C78 102 70 89 72 72 C74 54 88 41 105 41 C114 41 121 45 126 52 Z" fill="url(#ccBlue)"/>
+
+  <!-- Right Red Italic C -->
+  <path d="M214 36 C200 19 174 15 151 25 C125 36 112 65 118 92 C124 117 147 130 175 125 C188 123 199 117 207 109 L191 91 C184 98 176 102 167 102 C150 102 142 89 144 72 C146 54 160 41 177 41 C186 41 193 45 198 52 Z" fill="url(#ccRed)"/>
+
+  <!-- White cut behind swoosh for clean layering -->
+  <path d="M36 96 C26 112 42 122 86 112 C136 100 192 73 226 42 C243 26 246 11 224 9 C208 7 184 14 166 23" stroke="#ffffff" stroke-width="11" stroke-linecap="round" fill="none"/>
+
+  <!-- Blue Orbital Swoosh Ring -->
+  <path d="M40 93 C24 111 38 123 83 113 C135 101 193 74 227 42 C245 25 247 10 223 8 C207 7 185 13 166 22 C188 16 211 13 222 17 C233 21 228 33 211 47 C180 73 128 96 81 105 C49 111 36 105 43 93 Z" fill="url(#ccRing)"/>
+
+  <!-- Mouse Cursor Pointer + Click Burst inside Red C -->
+  <g transform="translate(178, 66)">
+    <!-- Click rays -->
+    <line x1="1" y1="-8" x2="1" y2="-17" stroke="#062e91" stroke-width="3.2" stroke-linecap="round"/>
+    <line x1="-8" y1="-5" x2="-15" y2="-12" stroke="#062e91" stroke-width="3.2" stroke-linecap="round"/>
+    <line x1="-10" y1="5" x2="-18" y2="5" stroke="#062e91" stroke-width="3.2" stroke-linecap="round"/>
+    <!-- White halo around pointer -->
+    <path d="M0 0 L28 19 L16 21 L22 33 L14 37 L8 25 L0 33 Z" fill="#ffffff" stroke="#ffffff" stroke-width="5" stroke-linejoin="round"/>
+    <!-- Deep blue pointer -->
+    <path d="M1 2 L26 19 L15 21 L21 32 L14 36 L8 24 L1 31 Z" fill="#042275"/>
+  </g>
+</svg>

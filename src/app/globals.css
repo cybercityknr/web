@@ -1,0 +1,66 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-jakarta), var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+
+  /* Cyber City brand palette — taken from the logo & shop signboard */
+  --color-brand: #062b7a;
+  --color-brand-dark: #041d52;
+  --color-brand-light: #0a4bb5;
+  --color-accent: #e30613;
+  --color-sky: #079fe0;
+  --color-canvas: #f2f5fb;
+  --color-ink: #0b1b3a;
+
+  /* The owner /admin panel is styled with "teal" utilities. Re-map that scale
+     to the brand navy so the whole site (public + admin) shares one look. */
+  --color-teal-50: #eef3ff;
+  --color-teal-100: #dbe6ff;
+  --color-teal-200: #b9cdfb;
+  --color-teal-300: #8aaaf3;
+  --color-teal-400: #5a80e6;
+  --color-teal-500: #3a5fcf;
+  --color-teal-600: #1f44ad;
+  --color-teal-700: #0f338f;
+  --color-teal-800: #0a2873;
+  --color-teal-900: #071f5c;
+  --color-teal-950: #041540;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-tap-highlight-color: transparent;
+}
+
+body {
+  background-color: var(--color-canvas);
+  color: var(--color-ink);
+}
+
+::selection {
+  background-color: var(--color-brand);
+  color: #ffffff;
+}
+
+/* Subtle dot texture for dark bands */
+.dot-texture {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='26' height='26'%3E%3Ccircle cx='2' cy='2' r='1.4' fill='%23ffffff' fill-opacity='0.10'/%3E%3C/svg%3E");
+}
+
+/* Hide scrollbars on horizontally-scrolling chip rows */
+.scrollbar-none {
+  scrollbar-width: none;
+}
+.scrollbar-none::-webkit-scrollbar {
+  display: none;
+}
+
+@media print {
+  .no-print {
+    display: none !important;
+  }
+  body {
+    background: #ffffff !important;
+  }
+}

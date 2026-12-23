@@ -1,0 +1,498 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cyber City — Put Your Website Online in 2 Steps</title>
+<style>
+  :root{
+    --navy:#062b7a; --navy-dark:#041d52; --red:#e30613;
+    --cyan:#079fe0; --cyan-light:#38c6f4; --green:#1a7f4b;
+    --paper:#f4f6f9; --ink:#1c2733; --muted:#5b6b7a; --line:#d8e0e8;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    background:var(--paper);color:var(--ink);line-height:1.65;-webkit-font-smoothing:antialiased;
+  }
+
+  /* ---------- cover ---------- */
+  .cover{background:var(--navy);color:#fff;padding:54px 24px 46px;text-align:center;position:relative;overflow:hidden}
+  .cover::after{content:"";position:absolute;inset:0;background-image:radial-gradient(rgba(255,255,255,.09) 1px,transparent 1px);background-size:22px 22px}
+  .cover-in{position:relative;z-index:1;max-width:760px;margin:0 auto}
+  .lock{display:inline-flex;align-items:center;gap:14px;margin-bottom:22px}
+  .badge-logo{width:74px;height:44px;background:#fff;border-radius:10px;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 18px rgba(0,0,0,.25)}
+  .lock-t{text-align:left}
+  .nm{font-size:27px;font-weight:900;font-style:italic;letter-spacing:-.5px;line-height:1}
+  .nm .a{color:#4d9bff}.nm .b{color:#ff5252}
+  .sb{font-size:10.5px;font-weight:800;letter-spacing:1.6px;text-transform:uppercase;color:var(--cyan-light);margin-top:4px}
+  .cover h1{font-size:clamp(30px,5.4vw,50px);font-weight:900;letter-spacing:-1.4px;line-height:1.08}
+  .cover h1 em{color:var(--cyan-light);font-style:normal}
+  .cover p{margin-top:14px;font-size:17.5px;color:#cfe4f5}
+  .pill-row{display:flex;gap:9px;justify-content:center;flex-wrap:wrap;margin-top:22px}
+  .pill{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.25);padding:7px 15px;border-radius:100px;font-size:13.5px;font-weight:700}
+  .pill.free{background:#12b76a;border-color:#12b76a;color:#04231a}
+
+  .wrap{max-width:940px;margin:0 auto;padding:0 20px}
+
+  /* ---------- the promise ---------- */
+  .promise{
+    background:#fff;border:1px solid var(--line);border-radius:18px;
+    padding:26px 28px;margin:32px auto 0;box-shadow:0 2px 14px rgba(6,43,122,.06);
+    text-align:center;
+  }
+  .promise h2{font-size:22px;font-weight:900;color:var(--navy);letter-spacing:-.5px}
+  .promise p{color:var(--muted);margin-top:8px;font-size:16px}
+  .flow{display:flex;gap:12px;justify-content:center;align-items:stretch;flex-wrap:wrap;margin-top:20px}
+  .flow-i{
+    flex:1;min-width:190px;background:#f7fafc;border:1px solid var(--line);border-radius:14px;
+    padding:16px 15px;text-align:left;
+  }
+  .flow-i b{display:block;font-size:15px;color:var(--navy);font-weight:900}
+  .flow-i span{font-size:13.5px;color:var(--muted);display:block;margin-top:4px}
+  .flow-n{
+    width:30px;height:30px;border-radius:50%;background:var(--navy);color:#fff;
+    font-size:15px;font-weight:900;display:flex;align-items:center;justify-content:center;margin-bottom:9px;
+  }
+  .flow-i.opt .flow-n{background:var(--muted)}
+  .flow-i.live{background:#e9f9f0;border-color:#a8e6c4}
+  .flow-i.live .flow-n{background:var(--green)}
+  .arrow{display:flex;align-items:center;font-size:22px;color:#b7c4d1;font-weight:900}
+  @media(max-width:700px){.arrow{display:none}}
+
+  /* ---------- steps ---------- */
+  .step{
+    background:#fff;border:1px solid var(--line);border-radius:20px;margin-top:26px;
+    padding:30px 28px;box-shadow:0 2px 14px rgba(6,43,122,.06);
+  }
+  .step-head{display:flex;gap:16px;align-items:flex-start}
+  .num{
+    flex-shrink:0;width:52px;height:52px;border-radius:16px;background:var(--navy);color:#fff;
+    font-size:25px;font-weight:900;display:flex;align-items:center;justify-content:center;
+    box-shadow:0 6px 18px rgba(6,43,122,.28);
+  }
+  .num.opt{background:var(--muted);box-shadow:none}
+  .step-head h2{font-size:clamp(22px,3.4vw,29px);font-weight:900;color:var(--navy);letter-spacing:-.7px;line-height:1.2}
+  .step-head .sub{color:var(--muted);font-size:15.5px;margin-top:5px}
+
+  /* mini actions inside a step */
+  .acts{margin-top:22px;display:grid;gap:16px}
+  .act{
+    display:grid;grid-template-columns:34px 1fr;gap:14px;align-items:start;
+    background:#f8fafc;border:1px solid var(--line);border-radius:14px;padding:15px 17px;
+  }
+  .act-n{
+    width:34px;height:34px;border-radius:10px;background:#fff;border:2px solid var(--navy);
+    color:var(--navy);font-size:15px;font-weight:900;display:flex;align-items:center;justify-content:center;
+  }
+  .act h3{font-size:16.5px;font-weight:900;color:var(--ink)}
+  .act p{font-size:14.5px;color:#41505f;margin-top:3px}
+  .act .do{color:var(--red);font-weight:800}
+  .act code{font-family:ui-monospace,Menlo,Consolas,monospace;background:#0d1b33;color:#8ee6ff;padding:1px 7px;border-radius:6px;font-size:13px}
+
+  /* ---------- mock screenshots ---------- */
+  .shot{border:1px solid #c9d4de;border-radius:14px;overflow:hidden;background:#fff;box-shadow:0 12px 32px rgba(6,43,122,.15);margin-top:20px}
+  .bar{background:#e9edf2;border-bottom:1px solid #c9d4de;padding:9px 12px;display:flex;align-items:center;gap:7px}
+  .dot{width:10px;height:10px;border-radius:50%}
+  .r{background:#ff5f57}.y{background:#febc2e}.g{background:#28c840}
+  .url{flex:1;background:#fff;border:1px solid #d3dce5;border-radius:6px;padding:4px 10px;font-size:12px;color:#5b6b7a;margin-left:6px;font-family:ui-monospace,Menlo,monospace;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .body{padding:18px;font-size:13.5px}
+  .cap{text-align:center;font-size:13px;color:var(--muted);font-style:italic;margin-top:10px}
+
+  .ui-h{font-weight:800;color:#243447;font-size:15px;margin-bottom:10px}
+  .lab{font-size:12px;font-weight:700;color:#57636f;margin:10px 0 4px;display:block}
+  .inp{width:100%;border:1px solid #c9d4de;border-radius:8px;padding:9px 11px;font-size:13px;color:#33404e;background:#fff}
+  .inp.hi{border-color:#0969da;box-shadow:0 0 0 3px rgba(9,105,218,.16);font-weight:700;color:#062b7a}
+  .btn{display:inline-block;border-radius:8px;padding:9px 17px;font-size:13px;font-weight:800;color:#fff}
+  .btn.gh{background:#1f883d}.btn.blue{background:#0969da}.btn.vc{background:#000}.btn.tl{background:#0f766e}
+  .row{display:flex;gap:9px;align-items:center;flex-wrap:wrap}
+  .row.btw{justify-content:space-between}
+  .card{border:1px solid #d0d7de;border-radius:10px;padding:12px 13px;background:#f6f8fa}
+  .chip{display:inline-block;font-size:11.5px;font-weight:800;padding:4px 10px;border-radius:100px}
+  .chip.pub{background:#ddf4ff;color:#0969da}.chip.grn{background:#dafbe1;color:#1a7f4b}
+  .chip.red{background:#ffebe9;color:#cf222e}.chip.cyan{background:#e0f4fd;color:#0668a1}
+  .tree{font-family:ui-monospace,Menlo,monospace;font-size:12.5px;color:#33404e;line-height:1.9}
+  .tree .d{color:#0969da;font-weight:700}.tree .f{color:#57636f}
+  .drop{border:2px dashed #9fb3c8;border-radius:11px;background:#f8fafc;padding:26px 14px;text-align:center;color:#57636f;font-size:13.5px}
+  .drop b{color:#0969da}
+  .term{background:#0d1b33;border-radius:10px;padding:14px 16px;font-family:ui-monospace,Menlo,monospace;font-size:12.5px;line-height:1.8;color:#c9e8ff}
+  .term .ok{color:#5ce6a0}.term .c{color:#6f8199}.term .yy{color:#ffd479}
+  .kv{display:flex;justify-content:space-between;gap:10px;padding:8px 0;border-bottom:1px dashed #dce4ec;font-size:12.5px}
+  .kv:last-child{border-bottom:0}
+  .kv span:first-child{color:#57636f;font-weight:700}
+  .kv span:last-child{color:#062b7a;font-family:ui-monospace,Menlo,monospace;font-size:11.5px;text-align:right;word-break:break-all}
+
+  .tip{
+    display:flex;gap:10px;align-items:flex-start;background:#eef7ff;border:1px solid #b8dcff;
+    border-radius:12px;padding:13px 15px;margin-top:18px;font-size:14.5px;color:#0b4f86;
+  }
+  .tip b{color:#073a66}
+  .warn{
+    display:flex;gap:10px;align-items:flex-start;background:#ffecec;border:1px solid #ffb3b3;
+    border-radius:12px;padding:13px 15px;margin-top:18px;font-size:14.5px;color:#9a1b1b;
+  }
+  .okbox{
+    display:flex;gap:10px;align-items:flex-start;background:#e9f9f0;border:1px solid #a8e6c4;
+    border-radius:12px;padding:13px 15px;margin-top:18px;font-size:14.5px;color:#0d6b3f;
+  }
+  .codeblock{
+    display:block;background:#0d1b33;color:#a9f0ff;padding:14px 16px;border-radius:11px;
+    font-family:ui-monospace,Menlo,Consolas,monospace;font-size:13.5px;line-height:1.7;
+    white-space:pre-wrap;word-break:break-all;margin-top:12px;
+  }
+
+  .toolbar{display:flex;gap:10px;justify-content:flex-end;margin:24px 0 0;flex-wrap:wrap}
+  .tb{border:0;border-radius:11px;padding:12px 21px;font-size:14px;font-weight:800;cursor:pointer;font-family:inherit}
+  .tb.p{background:var(--navy);color:#fff}.tb.p:hover{background:var(--navy-dark)}
+  .tb.s{background:#fff;color:var(--navy);border:1px solid var(--line)}
+
+  /* ---------- done ---------- */
+  .done{background:linear-gradient(135deg,var(--navy),#0a4bb5);color:#fff;border-radius:20px;padding:38px 30px;margin-top:30px;text-align:center;position:relative;overflow:hidden}
+  .done::after{content:"";position:absolute;inset:0;background-image:radial-gradient(rgba(255,255,255,.1) 1px,transparent 1px);background-size:22px 22px}
+  .done>*{position:relative;z-index:1}
+  .done h2{font-size:clamp(25px,4vw,34px);font-weight:900;letter-spacing:-1px}
+  .done p{color:#cfe4f5;margin-top:10px;font-size:16.5px}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(215px,1fr));gap:14px;margin-top:26px;text-align:left}
+  .gc{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.22);border-radius:14px;padding:17px 18px}
+  .gc h4{font-size:13px;font-weight:900;color:var(--cyan-light);text-transform:uppercase;letter-spacing:.8px}
+  .gc p{font-size:14px;color:#e4eefa;margin-top:6px}
+  .gc code{background:rgba(0,0,0,.3);color:#a9f0ff;font-size:12.5px}
+
+  footer{text-align:center;padding:34px 20px 48px;color:var(--muted);font-size:14px}
+  footer b{color:var(--navy)}
+
+  @media print{
+    body{background:#fff}
+    .toolbar,.tb{display:none!important}
+    .cover{padding:32px 20px}
+    .step,.done{break-inside:avoid;page-break-inside:avoid;box-shadow:none}
+    .shot{box-shadow:none}
+    a{text-decoration:none;color:inherit}
+  }
+</style>
+</head>
+<body>
+
+<header class="cover">
+  <div class="cover-in">
+    <div class="lock">
+      <span class="badge-logo">
+        <svg width="56" height="30" viewBox="0 0 260 140" xmlns="http://www.w3.org/2000/svg" aria-label="Cyber City">
+          <rect x="44" y="10" width="11" height="11" rx="1" fill="#1689e8"/>
+          <rect x="59" y="20" width="10" height="10" rx="1" fill="#0d6bd4"/>
+          <rect x="30" y="24" width="11" height="11" rx="1" fill="#0c4cb5"/>
+          <rect x="17" y="32" width="7" height="7" rx="1" fill="#07328f"/>
+          <rect x="44" y="35" width="12" height="12" rx="1" fill="#08389e"/>
+          <path d="M142 36 C128 19 102 15 79 25 C53 36 40 65 46 92 C52 117 75 130 103 125 C115 123 126 118 134 111 L118 93 C112 99 104 102 95 102 C78 102 70 89 72 72 C74 54 88 41 105 41 C114 41 121 45 126 52 Z" fill="#052a8a"/>
+          <path d="M214 36 C200 19 174 15 151 25 C125 36 112 65 118 92 C124 117 147 130 175 125 C188 123 199 117 207 109 L191 91 C184 98 176 102 167 102 C150 102 142 89 144 72 C146 54 160 41 177 41 C186 41 193 45 198 52 Z" fill="#e00b0b"/>
+          <path d="M36 96 C26 112 42 122 86 112 C136 100 192 73 226 42 C243 26 246 11 224 9 C208 7 184 14 166 23" stroke="#ffffff" stroke-width="11" stroke-linecap="round" fill="none"/>
+          <path d="M40 93 C24 111 38 123 83 113 C135 101 193 74 227 42 C245 25 247 10 223 8 C207 7 185 13 166 22 C188 16 211 13 222 17 C233 21 228 33 211 47 C180 73 128 96 81 105 C49 111 36 105 43 93 Z" fill="#0838a8"/>
+          <path d="M44 31 L54 38 L49 39 L51 44 L48 45 L46 41 L44 43 Z" fill="#042275" stroke="#ffffff" stroke-width="3" stroke-linejoin="round"/>
+        </svg>
+      </span>
+      <span class="lock-t">
+        <span class="nm"><span class="a">Cyber</span> <span class="b">City</span></span>
+        <span class="sb">Internet Cafe &amp; Online Services</span>
+      </span>
+    </div>
+    <h1>Put Your Website Online<br>in <em>2 Simple Steps</em></h1>
+    <p>No coding. No technical knowledge. Just follow the pictures.</p>
+    <div class="pill-row">
+      <span class="pill free">₹0 — Free forever</span>
+      <span class="pill">No credit card</span>
+      <span class="pill">About 10 minutes</span>
+    </div>
+  </div>
+</header>
+
+<div class="wrap">
+
+  <!-- ======== THE PLAN ======== -->
+  <section class="promise">
+    <h2>Here is the whole plan</h2>
+    <p>Two websites do the work for you. You only click a few buttons.</p>
+    <div class="flow">
+      <div class="flow-i">
+        <div class="flow-n">1</div>
+        <b>Save your files</b>
+        <span>Put your website folder on GitHub — like a cloud drive.</span>
+      </div>
+      <div class="arrow">→</div>
+      <div class="flow-i">
+        <div class="flow-n">2</div>
+        <b>Go live</b>
+        <span>Vercel reads your files and puts the site on the internet.</span>
+      </div>
+      <div class="arrow">→</div>
+      <div class="flow-i live">
+        <div class="flow-n">✓</div>
+        <b>Website is LIVE</b>
+        <span>Your free address works, with WhatsApp and call buttons.</span>
+      </div>
+      <div class="arrow">→</div>
+      <div class="flow-i opt">
+        <div class="flow-n">3</div>
+        <b>Optional</b>
+        <span>Add the free database <i>only if</i> you want to edit content online.</span>
+      </div>
+    </div>
+    <div class="tip" style="text-align:left">
+      <span>💡</span>
+      <span><b>Good news:</b> your website works completely without a database. All your services, prices, notices, logo and contact details are already inside the files. Step 3 is only needed later if you want to change them from the <code style="background:#0d1b33;color:#8ee6ff;padding:1px 6px;border-radius:5px">/admin</code> page.</span>
+    </div>
+  </section>
+
+  <div class="toolbar">
+    <button class="tb p" onclick="window.print()">🖨 Print / Save as PDF</button>
+    <button class="tb s" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑ Top</button>
+  </div>
+
+  <!-- ======== STEP 1 ======== -->
+  <section class="step">
+    <div class="step-head">
+      <div class="num">1</div>
+      <div>
+        <h2>Save your files on GitHub</h2>
+        <p class="sub">Three small clicks. GitHub is a free cloud drive for your website.</p>
+      </div>
+    </div>
+
+    <div class="acts">
+      <div class="act">
+        <div class="act-n">a</div>
+        <div>
+          <h3>Make a free account</h3>
+          <p>Open <b>github.com</b> → click <span class="do">Sign up</span> → enter your email, a password and a username. Confirm the code they email you.</p>
+        </div>
+      </div>
+      <div class="act">
+        <div class="act-n">b</div>
+        <div>
+          <h3>Create an empty folder</h3>
+          <p>Click the <b>+</b> at the top right → <b>New repository</b> → type the name <code>cybercity-website</code> → choose <b>Public</b> → click <span class="do">Create repository</span>.</p>
+        </div>
+      </div>
+      <div class="act">
+        <div class="act-n">c</div>
+        <div>
+          <h3>Drag your files in</h3>
+          <p>Click <b>Add file ↓</b> → <b>Upload files</b> → open your extracted <code>cybercity-website</code> folder → <span class="do">select everything inside it</span> and drag into the browser → click <span class="do">Commit changes</span>.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="shot">
+      <div class="bar"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span><span class="url">github.com/…/cybercity-website/upload/main</span></div>
+      <div class="body">
+        <div class="ui-h">Upload files</div>
+        <div class="drop">Drag files here to upload<br><b>or choose your files</b></div>
+        <div class="tree" style="margin-top:14px">
+          <div><span class="d">public/</span> <span class="f">cyber-city-logo.svg</span></div>
+          <div><span class="d">src/</span> <span class="f">app · components · lib · db</span></div>
+          <div class="f">package.json &nbsp;✓</div>
+          <div class="f">next.config.ts &nbsp;✓</div>
+          <div class="f">tsconfig.json &nbsp;✓</div>
+        </div>
+        <div class="row" style="margin-top:16px">
+          <span class="btn gh">Commit changes</span>
+          <span class="chip grn">77 files ready</span>
+        </div>
+      </div>
+    </div>
+    <p class="cap">Drag the contents of your folder into this box, then press the green button.</p>
+
+    <div class="warn">
+      <span>⛔</span>
+      <span><b>Two things to avoid:</b> never upload the ZIP file itself (GitHub cannot open zips — extract it first), and skip any <code style="background:#0d1b33;color:#8ee6ff;padding:1px 6px;border-radius:5px">node_modules</code>, <code style="background:#0d1b33;color:#8ee6ff;padding:1px 6px;border-radius:5px">.next</code> or <code style="background:#0d1b33;color:#8ee6ff;padding:1px 6px;border-radius:5px">.env</code> folders if you see them.</span>
+    </div>
+
+    <div class="okbox"><span>✅</span><span><b>Step 1 done.</b> Your files are now safely stored online.</span></div>
+  </section>
+
+  <!-- ======== STEP 2 ======== -->
+  <section class="step">
+    <div class="step-head">
+      <div class="num">2</div>
+      <div>
+        <h2>Put it on the internet with Vercel</h2>
+        <p class="sub">Three more clicks. This is what makes your website public.</p>
+      </div>
+    </div>
+
+    <div class="acts">
+      <div class="act">
+        <div class="act-n">a</div>
+        <div>
+          <h3>Sign up</h3>
+          <p>Open <b>vercel.com</b> → <b>Sign up</b> → choose <b>Continue with GitHub</b> (uses the account you just made).</p>
+        </div>
+      </div>
+      <div class="act">
+        <div class="act-n">b</div>
+        <div>
+          <h3>Import your folder</h3>
+          <p>Click <b>Add New…</b> → <b>Project</b> → find <code>cybercity-website</code> → click <span class="do">Import</span>. Leave every setting as it is.</p>
+        </div>
+      </div>
+      <div class="act">
+        <div class="act-n">c</div>
+        <div>
+          <h3>Press Deploy</h3>
+          <p>Scroll down and click the big <span class="do">Deploy</span> button. Wait about 1–2 minutes for the green success message.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="shot">
+      <div class="bar"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span><span class="url">vercel.com/new</span></div>
+      <div class="body">
+        <div class="ui-h">Import Git Repository</div>
+        <div class="card">
+          <div class="row btw">
+            <span style="font-weight:800;color:#243447">cybercity-website</span>
+            <span class="btn vc" style="padding:7px 15px">Import</span>
+          </div>
+          <div style="font-size:12px;color:#57636f;margin-top:5px">public · updated just now</div>
+        </div>
+        <span class="lab">Framework Preset</span>
+        <div class="inp">Next.js &nbsp;✓ detected automatically</div>
+        <div class="row btw" style="margin-top:14px">
+          <span class="chip grn">Ready to deploy</span>
+          <span class="btn vc">Deploy</span>
+        </div>
+      </div>
+    </div>
+    <p class="cap">Import your repository, then press the black Deploy button.</p>
+
+    <div class="shot">
+      <div class="bar"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span><span class="url">vercel.com/…/cybercity-website</span></div>
+      <div class="body">
+        <div class="row btw">
+          <span class="ui-h" style="margin:0">Production Deployment</span>
+          <span class="chip grn">Ready</span>
+        </div>
+        <div class="term" style="margin-top:12px">
+          <span class="c">$</span> next build<br>
+          <span class="ok">✓ Compiled successfully</span><br>
+          <span class="ok">✓ Generating static pages (3/3)</span><br>
+          <span class="yy">🎉 Congratulations! Your project has been deployed.</span>
+        </div>
+        <div class="row" style="margin-top:14px">
+          <span class="btn vc">Open</span>
+          <span class="chip cyan">cybercity-website.vercel.app</span>
+        </div>
+      </div>
+    </div>
+    <p class="cap">This green screen means your website is live.</p>
+
+    <div class="okbox">
+      <span>🎉</span>
+      <span><b>Step 2 done — your website is LIVE!</b> Your address is <code style="background:#0d1b33;color:#8ee6ff;padding:1px 6px;border-radius:5px">cybercity-website.vercel.app</code>, with free HTTPS security. All services, prices, notices, your logo and contact details appear automatically. Test the WhatsApp and Call buttons now.</span>
+    </div>
+
+    <div class="warn">
+      <span>🔧</span>
+      <span><b>If Vercel shows "Deployment failed":</b> you uploaded an older copy of the files. On GitHub click <b>Add file → Upload files</b>, drag in the <b>latest</b> project files again (same names simply replace the old ones) and press <b>Commit changes</b>. Vercel rebuilds by itself in about a minute — nothing else to do.</span>
+    </div>
+
+    <div class="tip">
+      <span>💡</span>
+      <span><b>WhatsApp tip:</b> open your new address directly in Chrome or Safari. WhatsApp blocks its chat page from loading inside editor previews (you may see <code style="background:#0d1b33;color:#8ee6ff;padding:1px 6px;border-radius:5px">api.whatsapp.com is blocked</code> there) — on the real site opened normally, one-tap chat works.</span>
+    </div>
+  </section>
+
+  <!-- ======== STEP 3 (OPTIONAL) ======== -->
+  <section class="step">
+    <div class="step-head">
+      <div class="num opt">3</div>
+      <div>
+        <h2>Optional — enable online editing</h2>
+        <p class="sub">Only needed if you want to change prices, services and notices yourself from the /admin page. Two small steps — your site already works without this.</p>
+      </div>
+    </div>
+
+    <div class="acts">
+      <div class="act">
+        <div class="act-n">a</div>
+        <div>
+          <h3>Create the free database</h3>
+          <p>Open <b>neon.tech</b> → sign up with GitHub → <b>Create project</b> → name it <code>cybercity</code> → region <b>Singapore</b> → click <b>Create</b> → <span class="do">Copy the connection string</span>.</p>
+        </div>
+      </div>
+      <div class="act">
+        <div class="act-n">b</div>
+        <div>
+          <h3>Paste it into Vercel</h3>
+          <p>In Vercel: your project → <b>Settings</b> → <b>Environment Variables</b> → add <code>DATABASE_URL</code> (paste the string) and <code>ADMIN_PASSWORD</code> (any password you choose — <span class="do">required</span>: the /admin login stays locked until you set it) → <b>Save</b> → then <b>Redeploy</b>.</p>
+        </div>
+      </div>
+      <div class="act">
+        <div class="act-n">c</div>
+        <div>
+          <h3>Open your website once</h3>
+          <p>That's it — <span class="do">no commands, no computer needed</span>. The site builds its own tables and fills in your services, prices and notices the first time it opens. Then go to <code>/admin</code> and log in.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="shot">
+      <div class="bar"><span class="dot r"></span><span class="dot y"></span><span class="dot g"></span><span class="url">vercel.com/…/settings/environment</span></div>
+      <div class="body">
+        <div class="ui-h">Environment Variables</div>
+        <div class="card">
+          <div class="kv"><span>Name</span><span>DATABASE_URL</span></div>
+          <div class="kv"><span>Value</span><span>postgresql://neondb_owner:Ab12…@ep-cool-rain…neondb</span></div>
+        </div>
+        <div class="card" style="margin-top:11px">
+          <div class="kv"><span>Name</span><span>ADMIN_PASSWORD</span></div>
+          <div class="kv"><span>Value</span><span>••••••••••••</span></div>
+        </div>
+        <div class="row" style="margin-top:14px"><span class="btn blue">Save</span></div>
+      </div>
+    </div>
+    <p class="cap">Two lines to fill in — then press Redeploy.</p>
+
+    <div class="tip">
+      <span>💡</span>
+      <span>After this, visit <code style="background:#0d1b33;color:#8ee6ff;padding:1px 6px;border-radius:5px">your-site.vercel.app/admin</code>, log in with your ADMIN_PASSWORD, and update anything you like — changes appear on the website instantly. Do this whenever you have time; it never blocks your live site.</span>
+    </div>
+  </section>
+
+  <!-- ======== DONE ======== -->
+  <section class="done">
+    <h2>🎉 Your website is online — for free</h2>
+    <p>Total cost: <b>₹0 per month</b>. Total effort: about 10 minutes.</p>
+    <div class="grid">
+      <div class="gc">
+        <h4>Your website</h4>
+        <p><code>cybercity-website.vercel.app</code><br>Free forever, HTTPS included.</p>
+      </div>
+      <div class="gc">
+        <h4>Your update page</h4>
+        <p><code>your-site.vercel.app/admin</code><br>Change anything, no coding.</p>
+      </div>
+      <div class="gc">
+        <h4>Your WhatsApp</h4>
+        <p><code>wa.me/919061115503</code><br>One-tap chat from the live site.</p>
+      </div>
+      <div class="gc">
+        <h4>Your contact</h4>
+        <p>Haji Building, Plaza Jn.,<br>Fort Road, Kannur-670001<br>9061115503</p>
+      </div>
+    </div>
+    <div class="tip" style="margin-top:22px;text-align:left;background:#d7f7e5;border-color:#7fddb0;color:#04231a">
+      <span>📌</span>
+      <span><b>The whole free stack:</b> GitHub stores your files → Vercel shows your website. (Neon is only for online editing.) None of them ask for a credit card.</span>
+    </div>
+  </section>
+
+</div>
+
+<footer>
+  <b>Cyber City</b> — Internet Cafe &amp; Online Services · Haji Building, Plaza Jn., Fort Road, Kannur-670001<br>
+  Call / WhatsApp <b>9061115503</b> · <b>cybercityknr@gmail.com</b>
+</footer>
+
+</body>
+</html>
